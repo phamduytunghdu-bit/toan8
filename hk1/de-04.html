@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đề ôn tập Cuối học kì I — Đề số 4 — Toán 8 KNTT | GV: Phạm Duy Tùng</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+
+:root {
+  --primary: #1e3a8a;
+  --primary-2: #3730a3;
+  --accent: #0284c7;
+  --accent-soft: #e0f2fe;
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --err: #b91c1c;
+  --err-bg: #fee2e2;
+  --warn: #b45309;
+  --warn-bg: #fef3c7;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  font-size: 16px;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 60%, #1d4ed8 100%);
+  color: #fff;
+  padding: 14px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.16);
+}
+.topbar-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.08rem;
+  letter-spacing: -0.01em;
+}
+.brand:hover { text-decoration: none; opacity: 0.94; }
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.18);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+}
+.gv-badge {
+  background: rgba(255,255,255,0.16);
+  border: 1px solid rgba(255,255,255,0.35);
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.container {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 18px 56px;
+}
+.footer {
+  margin-top: 48px;
+  background: #0f172a;
+  color: #cbd5e1;
+  padding: 22px 18px;
+  text-align: center;
+  font-size: 0.9rem;
+}
+.footer strong { color: #fff; }
+.exam-svg {
+  display: block;
+  max-width: 520px;
+  width: 100%;
+  height: auto;
+  margin: 12px auto;
+}
+.exam-svg-sm { max-width: 340px; }
+.mini-table {
+  border-collapse: collapse;
+  margin: 10px 0;
+  width: 100%;
+  max-width: 640px;
+  font-size: 0.94rem;
+  background: #fff;
+}
+.mini-table th, .mini-table td {
+  border: 1px solid #cbd5e1;
+  padding: 7px 10px;
+  text-align: center;
+}
+.mini-table th {
+  background: #eff6ff;
+  color: #1e3a8a;
+  font-weight: 700;
+}
+
+.exam-header {
+  background: linear-gradient(135deg, #1e3a8a, #3730a3);
+  color: #fff;
+  border-radius: 18px;
+  padding: 24px 24px;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+.exam-header h1 { margin: 0 0 6px; font-size: clamp(1.3rem, 2.6vw, 1.75rem); }
+.exam-header p { margin: 0; color: #dbeafe; font-size: 0.94rem; }
+.timer-box {
+  background: rgba(255,255,255,0.14);
+  border: 1px solid rgba(255,255,255,0.3);
+  border-radius: 14px;
+  padding: 12px 16px;
+  text-align: center;
+  min-width: 190px;
+}
+.timer-display {
+  font-size: 1.65rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+.timer-actions {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+  margin-top: 6px;
+}
+.timer-actions button {
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.35);
+  border-radius: 8px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.timer-actions button:hover { background: rgba(255,255,255,0.32); }
+.video-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 18px 20px;
+  margin-bottom: 24px;
+  box-shadow: 0 3px 12px rgba(15,23,42,0.05);
+}
+.video-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+.video-head h2 { margin: 0; font-size: 1.12rem; color: var(--primary); }
+.video-frame-wrap {
+  position: relative;
+  width: 100%;
+  padding-top: 56.25%;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #0f172a;
+}
+.video-frame-wrap iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.part-banner {
+  background: #e0e7ff;
+  color: #1e3a8a;
+  border-left: 5px solid #1e3a8a;
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin: 26px 0 14px;
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+.part-note {
+  font-weight: 500;
+  font-size: 0.88rem;
+  color: #334155;
+  display: block;
+  margin-top: 3px;
+}
+.q-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-bottom: 14px;
+  box-shadow: 0 2px 8px rgba(15,23,42,0.04);
+}
+.q-head { font-size: 0.98rem; margin-bottom: 10px; }
+.sub-q { margin: 6px 0 6px 12px; }
+.opts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.opt-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  cursor: pointer;
+  background: #f8fafc;
+  transition: all .12s;
+}
+.opt-item:hover { border-color: var(--accent); background: #f0f9ff; }
+.opt-item.is-correct { border-color: var(--ok); background: var(--ok-bg); }
+.opt-item.is-wrong { border-color: var(--err); background: var(--err-bg); }
+.opt-letter { font-weight: 800; color: var(--primary); }
+.tf-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.tf-row {
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 11px 14px;
+  background: #f8fafc;
+}
+.tf-row.is-correct { border-color: var(--ok); background: var(--ok-bg); }
+.tf-row.is-wrong { border-color: var(--err); background: var(--err-bg); }
+.tf-choices { display: flex; gap: 16px; margin-top: 8px; }
+.tf-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+.tf-fb { margin-top: 6px; font-size: 0.88rem; }
+.p2-score-line { margin-top: 10px; font-weight: 700; color: var(--primary); font-size: 0.92rem; }
+.sa-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.sa-wrap label { font-weight: 700; color: var(--primary); }
+.sa-input {
+  padding: 9px 14px;
+  border: 1.5px solid #94a3b8;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-family: inherit;
+  width: 240px;
+}
+.sa-input.is-correct { border-color: var(--ok); background: var(--ok-bg); }
+.sa-input.is-wrong { border-color: var(--err); background: var(--err-bg); }
+.feedback {
+  margin-top: 10px;
+  font-size: 0.9rem;
+  border-radius: 8px;
+}
+.fb-ok {
+  background: var(--ok-bg);
+  color: #14532d;
+  padding: 9px 12px;
+  border-left: 4px solid var(--ok);
+}
+.fb-err {
+  background: var(--err-bg);
+  color: #7f1d1d;
+  padding: 9px 12px;
+  border-left: 4px solid var(--err);
+}
+.action-bar {
+  position: sticky;
+  bottom: 14px;
+  z-index: 40;
+  background: rgba(255,255,255,0.96);
+  backdrop-filter: blur(8px);
+  border: 1px solid #cbd5e1;
+  border-radius: 14px;
+  padding: 12px 18px;
+  margin: 22px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  box-shadow: 0 8px 24px rgba(15,23,42,0.12);
+}
+.btn-grade {
+  background: linear-gradient(135deg, #16a34a, #15803d);
+  color: #fff;
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 22px;
+  font-size: 0.98rem;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+}
+.btn-grade:hover { opacity: 0.92; }
+.btn-reset {
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+.result-panel {
+  display: none;
+  background: linear-gradient(135deg, #eff6ff, #f0fdf4);
+  border: 2px solid #3b82f6;
+  border-radius: 16px;
+  padding: 20px;
+  margin: 18px 0 24px;
+}
+.result-score {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+.result-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+}
+.result-chip {
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+.btn-toggle-sol {
+  background: #eff6ff;
+  color: var(--primary);
+  border: 1px solid #93c5fd;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  margin-top: 8px;
+  font-family: inherit;
+}
+.btn-toggle-sol:hover { background: #dbeafe; }
+.essay-sol {
+  margin-top: 12px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 14px 16px;
+  font-size: 0.95rem;
+}
+.sol-title {
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 6px;
+}
+.bottom-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+.nav-btn {
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  color: var(--primary);
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+.nav-btn:hover { background: var(--primary); color: #fff; text-decoration: none; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-icon">📐</span>
+      <span>← Trang chủ Toán 8 KNTT</span>
+    </a>
+    <span class="gv-badge">GV: Phạm Duy Tùng</span>
+  </div>
+</header>
+
+<main class="container">
+  <section class="exam-header">
+    <div>
+      <h1>Đề ôn tập Cuối học kì I — Đề số 4</h1>
+      <p>Năm học 2026 – 2027 • Thời gian làm bài: 90 phút</p>
+    </div>
+    <div class="timer-box">
+      <div class="timer-display" id="timerDisplay">90:00</div>
+      <div class="timer-actions">
+        <button type="button" onclick="toggleTimer()" id="timerBtn">Bắt đầu</button>
+        <button type="button" onclick="resetTimer()">Đặt lại</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="video-card">
+    <div class="video-head">
+      <h2>🎬 Video hướng dẫn &amp; chữa chi tiết Đề số 4</h2>
+      <a class="nav-btn" href="https://drive.google.com/file/d/1YUUvNTN3KwYYBbfoz1ATTUz359re6s2O/view?usp=drivesdk" target="_blank" rel="noopener">Mở video ở tab mới ↗</a>
+    </div>
+    <div class="video-frame-wrap">
+      <iframe src="https://drive.google.com/file/d/1YUUvNTN3KwYYBbfoz1ATTUz359re6s2O/preview" allow="autoplay; fullscreen" allowfullscreen title="Video chữa Đề số 4 Toán 8"></iframe>
+    </div>
+  </section>
+
+  <div id="resultPanel" class="result-panel">
+    <div class="result-score" id="totalScoreText"></div>
+    <div class="result-grid" id="scoreBreakdown"></div>
+    <p style="margin:10px 0 0;font-size:0.9rem;color:#475569;">Phần IV (Tự luận — 3,0 điểm): Em tự đối chiếu bài làm với hướng dẫn giải chi tiết bên dưới hoặc xem video chữa đề.</p>
+  </div>
+
+  <!-- PHẦN I -->
+  <div class="part-banner">
+    PHẦN I. Trắc nghiệm nhiều phương án lựa chọn (3,0 điểm)
+    <span class="part-note">Gồm 12 câu, mỗi câu trả lời đúng được 0,25 điểm.</span>
+  </div>
+  
+        <div class="q-card" id="p1-card-0">
+          <div class="q-head"><strong>Câu 1.</strong> Bậc của đa thức $x^4y - 3x^2y^2 + 2xy^5 - 6$ là</div>
+          
+          <div class="opts-grid">
+            <label class="opt-item" id="p1-lbl-0-0">
+              <input type="radio" name="p1-0" value="0">
+              <span class="opt-letter">A.</span>
+              <span class="opt-text">$6$.</span>
+            </label>
+            <label class="opt-item" id="p1-lbl-0-1">
+              <input type="radio" name="p1-0" value="1">
+              <span class="opt-letter">B.</span>
+              <span class="opt-text">$5$.</span>
+            </label>
+            <label class="opt-item" id="p1-lbl-0-2">
+              <input type="radio" name="p1-0" value="2">
+              <span class="opt-letter">C.</span>
+              <span class="opt-text">$4$.</span>
+            </label>
+            <label class="opt-item" id="p1-lbl-0-3">
+              <input type="radio" name="p1-0" value="3">
+              <span class="opt-letter">D.</span>
+              <span class="opt-text">$15$.</span>
+            </label></div>
+          <div class="feedback" id="p1-fb-0"></div>
+        </div>
+        <div class="q-card" id="p1-card-1">
+          <div class="q-head"><strong>Câu 2.</strong> Đơn thức nào sau đây có bậc bằng $6$?</div>
+          
+          <div class="opts-grid">
+            <label class="opt-item" id="p1-lbl-1-0">
+              <input type="radio" name="p1-1" value="0">
+              <span class="opt-letter">A.</span>
+              <span class="opt-text">$6xy^2$.</span>
+            </label>
+            <label class="opt-item" id="p1-lbl-1-1">
+              <input type="radio" name="p1-1" value="1">
+              <span class="opt-letter">B.</span>
+              <span class="opt-text">$x^2y^3$.</span>
+            </label>
+            <label class="opt-item" id="p1-lbl-1-2">
+              <input type="radio" name="p1-1" value="2">
+              <span class="opt-letter">C.</span>
+              <span class="opt-text">$-x^2y^3z$.</span>
+            </label>
+            <label class="opt-item" id="p1-lbl-1-3">
+              <input type="radio" name="p1-1" value="3">
+              <span class="opt-letter">D.</span>
+              <span class="opt-text">$2x^3 \cdot 3y$.</span>
+            </label></div>
+          <div class="feedback" id="p1-fb-1"></div>
+        </div>
+        <div class="q-card" id="p1-card-2">
+          <div class="q-head"><strong>Câu 3.</strong> Giá trị của $m$ để hai đơn thức $3x^{m+1}y^2$ và $-5x^4y^2$ đồng dạng là</div>
+          
+          <div class="opts-grid">
+            <label class="opt-item" id="p1-lbl-2-0">
+              <input type="radio" name="p1-2" value="0">
+              <span class="opt-letter">A.</span>
+              <span class="opt-text">$m = 4$.</span>
+            </label>
+            <label class="opt-item" id="p1-lbl-2-1">
+              <input type="radio" name="p1-2" value="1">
+              <span class="opt-letter">B.</span>
+              <span class="opt-text">$m = 3$.</span>
+            </label>
+            <label class="opt-item" id="p1-lbl-2-2">
+              <input type="radio" name="p1-2" value="2">
+              <span class="opt-letter">C.</span>
+              <span class="opt-text">$m = 5$.</span>
+            </label>
+            <label class="opt-item" id="p1-lbl-2-3">
+              <input type="radio" name="p1-2" value="3">
+              <span class="opt-letter">D.</span>
+              <span class="opt-text">$m = -3$.</span>
+            </label></div>
+          <div class="feedback" id="p1-fb-2"></div>
+        </div>
+        <div class="q-card" id="p1-card-3">
+          <div class="q-head"><strong>Câu 4.</strong> Đa thức $x^2 - x + \dfrac{1}{4}$ được viết dưới dạng bình phương của một hiệu là</div>
+          
+          <div class="opts-grid">
+            <label class="opt-item" id="p1-lbl-3-0">
+              <input type="radio" name="p1-3" value="0">
+              <span class="opt-letter">A.</span>
+              <span class="opt-text">$\left(x + \dfrac{1}{2}\right)^2$.</span>
+            </label>
+            <label class="opt-item" id="p1-lbl-3-1">
+              <input type="radio" name="p1-3" value="1">
+              <span class="opt-letter">B.</span>
+              <span class="opt-text">$\left(x - \dfrac{1}{4}\right)^2$.</span>
+            </label>
+            <label class="opt-item" id="p1-lbl-3-2">
+              <input type="radio" name="p1-3" value="2">
+              <span class="opt-letter">C.</span>
+              <span class="opt-text">$(x - 1)^2$.</span>
+            </label>
+            <label class="opt-item" id="p1-lbl-3-3">
+              <input type="radio" name="p1-3" value="3">
+              <span class="opt-letter">D.</span>
+              <span class="opt-text">$\left(x - \dfrac{1}{2}\right)^2$.</span>
+            </label></div>
+          <div class="feedback" id="p1-fb-3"></div>
+        </div>
+        <div class="q-card" id="p1-card-4">
+          <div class="q-head"><strong>Câu 5.</strong> Khai triển $(a - 4)^3$ ta được</div>
+          
+          <div class="opts-grid">
+            <label class="opt-item" id="p1-lbl-4-0">
+              <input type="radio" name="p1-4" value="0">
+              <span class="opt-letter">A.</span>
+              <span class="opt-text">$a^3 - 64$.</span>
+            </label>
+            <label class="opt-item" id="p1-lbl-4-1">
+              <input type="radio" name="p1-4" value="1">
+              <span class="opt-letter">B.</span>
+              <span class="opt-text">$a^3 - 4a^2 + 16a - 64$.</span>
+            </label>
+            <label class="opt-item" id="p1-lbl-4-2">
+              <input type="radio" name="p1-4" value="2">
+              <span class="opt-letter">C.</span>
+              <span class="opt-text">$a^3 - 12a^2 + 48a - 64$.</span>
+            </label>
+            <label class="opt-item" id="p1-lbl-4-3">
+              <input type="radio" name="p1-4" value="3">
+              <span class="opt-letter">D.</span>
+              <span class="opt-text">$a^3 - 12a^2 - 48a - 64$.</span>
+            </label></div>
+          <div class="feedback" id="p1-fb-4"></div>
+        </div>
+        <div class="q-card" id="p1-card-5">
+          <div class="q-head"><strong>Câu 6.</strong> Hình chữ nhật là tứ giác có</div>
+          
+          <div class="opts-grid">
+            <label class="opt-item" id="p1-lbl-5-0">
+              <input type="radio" name="p1-5" value="0">
+              <span class="opt-letter">A.</span>
+              <span class="opt-text">bốn góc vuông.</span>
+            </label>
+            <label class="opt-item" id="p1-lbl-5-1">
+              <input type="radio" name="p1-5" value="1">
+              <span class="opt-letter">B.</span>
+              <span class="opt-text">hai đường chéo bằng nhau.</span>
+            </label>
+            <label class="opt-item" id="p1-lbl-5-2">
+              <input type="radio" name="p1-5" value="2">
+              <span class="opt-letter">C.</span>
+              <span class="opt-text">các cạnh đối song song.</span>
+            </label>
+            <label class="opt-item" id="p1-lbl-5-3">
+              <input type="radio" name="p1-5" value="3">
+              <span class="opt-letter">D.</span>
+              <span class="opt-text">bốn cạnh bằng nhau.</span>
+            </label></div>
+          <div class="feedback" id="p1-fb-5"></div>
+        </div>
+        <div class="q-card" id="p1-card-6">
+          <div class="q-head"><strong>Câu 7.</strong> Cho hình bình hành $ABCD$ có chu vi bằng $30\text{ cm}$ và chu vi tam giác $ABC$ bằng $24\text{ cm}$. Độ dài đường chéo $AC$ là</div>
+          
+          <div class="opts-grid">
+            <label class="opt-item" id="p1-lbl-6-0">
+              <input type="radio" name="p1-6" value="0">
+              <span class="opt-letter">A.</span>
+              <span class="opt-text">$6\text{ cm}$.</span>
+            </label>
+            <label class="opt-item" id="p1-lbl-6-1">
+              <input type="radio" name="p1-6" value="1">
+              <span class="opt-letter">B.</span>
+              <span class="opt-text">$12\text{ cm}$.</span>
+            </label>
+            <label class="opt-item" id="p1-lbl-6-2">
+              <input type="radio" name="p1-6" value="2">
+              <span class="opt-letter">C.</span>
+              <span class="opt-text">$15\text{ cm}$.</span>
+            </label>
+            <label class="opt-item" id="p1-lbl-6-3">
+              <input type="radio" name="p1-6" value="3">
+              <span class="opt-letter">D.</span>
+              <span class="opt-text">$9\text{ cm}$.</span>
+            </label></div>
+          <div class="feedback" id="p1-fb-6"></div>
+        </div>
+        <div class="q-card" id="p1-card-7">
+          <div class="q-head"><strong>Câu 8.</strong> Cho tam giác $ABC$ có $AD$ là đường phân giác của góc $A$ ($D \in BC$). Khẳng định nào sau đây đúng?</div>
+          <svg viewBox="0 0 320 210" class="exam-svg exam-svg-sm">
+<rect x="0" y="0" width="320" height="210" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+<polygon points="138,28 45,180 278,180" fill="#eef2ff" stroke="#1e3a8a" stroke-width="2"/>
+<line x1="138" y1="28" x2="148" y2="180" stroke="#e11d48" stroke-width="2" stroke-dasharray="5,3"/>
+<text x="138" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">A</text>
+<text x="33" y="185" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">B</text>
+<text x="290" y="185" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">C</text>
+<text x="148" y="196" text-anchor="middle" font-size="13" font-weight="700" fill="#be123c">D</text>
+</svg>
+          <div class="opts-grid">
+            <label class="opt-item" id="p1-lbl-7-0">
+              <input type="radio" name="p1-7" value="0">
+              <span class="opt-letter">A.</span>
+              <span class="opt-text">$\dfrac{DB}{DC} = \dfrac{AB}{AC}$.</span>
+            </label>
+            <label class="opt-item" id="p1-lbl-7-1">
+              <input type="radio" name="p1-7" value="1">
+              <span class="opt-letter">B.</span>
+              <span class="opt-text">$\dfrac{DB}{DC} = \dfrac{AC}{AB}$.</span>
+            </label>
+            <label class="opt-item" id="p1-lbl-7-2">
+              <input type="radio" name="p1-7" value="2">
+              <span class="opt-letter">C.</span>
+              <span class="opt-text">$\dfrac{DB}{DC} = \dfrac{AB}{BC}$.</span>
+            </label>
+            <label class="opt-item" id="p1-lbl-7-3">
+              <input type="radio" name="p1-7" value="3">
+              <span class="opt-letter">D.</span>
+              <span class="opt-text">$\dfrac{DB}{BC} = \dfrac{AB}{AC}$.</span>
+            </label></div>
+          <div class="feedback" id="p1-fb-7"></div>
+        </div>
+        <div class="q-card" id="p1-card-8">
+          <div class="q-head"><strong>Câu 9.</strong> Cho tam giác $ABC$ có $AB = 4\text{ cm}$, $AC = 6\text{ cm}$. Đường phân giác của góc $A$ cắt cạnh $BC$ tại $D$. Tỉ số $\dfrac{DB}{DC}$ bằng</div>
+          <svg viewBox="0 0 320 210" class="exam-svg exam-svg-sm">
+<rect x="0" y="0" width="320" height="210" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+<polygon points="138,28 45,180 278,180" fill="#eef2ff" stroke="#1e3a8a" stroke-width="2"/>
+<line x1="138" y1="28" x2="148" y2="180" stroke="#e11d48" stroke-width="2" stroke-dasharray="5,3"/>
+<text x="138" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">A</text>
+<text x="33" y="185" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">B</text>
+<text x="290" y="185" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">C</text>
+<text x="148" y="196" text-anchor="middle" font-size="13" font-weight="700" fill="#be123c">D</text>
+<text x="77.5" y="104.0" text-anchor="end" font-size="11.5" font-weight="600" fill="#334155">4 cm</text>
+<text x="222.0" y="104.0" text-anchor="start" font-size="11.5" font-weight="600" fill="#334155">6 cm</text>
+</svg>
+          <div class="opts-grid">
+            <label class="opt-item" id="p1-lbl-8-0">
+              <input type="radio" name="p1-8" value="0">
+              <span class="opt-letter">A.</span>
+              <span class="opt-text">$\dfrac{3}{2}$.</span>
+            </label>
+            <label class="opt-item" id="p1-lbl-8-1">
+              <input type="radio" name="p1-8" value="1">
+              <span class="opt-letter">B.</span>
+              <span class="opt-text">$\dfrac{2}{3}$.</span>
+            </label>
+            <label class="opt-item" id="p1-lbl-8-2">
+              <input type="radio" name="p1-8" value="2">
+              <span class="opt-letter">C.</span>
+              <span class="opt-text">$\dfrac{2}{5}$.</span>
+            </label>
+            <label class="opt-item" id="p1-lbl-8-3">
+              <input type="radio" name="p1-8" value="3">
+              <span class="opt-letter">D.</span>
+              <span class="opt-text">$\dfrac{3}{5}$.</span>
+            </label></div>
+          <div class="feedback" id="p1-fb-8"></div>
+        </div>
+        <div class="q-card" id="p1-card-9">
+          <div class="q-head"><strong>Câu 10.</strong> Cho tam giác $ABC$ có $AB = 6\text{ cm}$, $AC = 8\text{ cm}$, $BC = 7\text{ cm}$. Đường phân giác của góc $A$ cắt $BC$ tại $D$. Độ dài đoạn thẳng $DC$ là</div>
+          <svg viewBox="0 0 320 210" class="exam-svg exam-svg-sm">
+<rect x="0" y="0" width="320" height="210" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+<polygon points="138,28 45,180 278,180" fill="#eef2ff" stroke="#1e3a8a" stroke-width="2"/>
+<line x1="138" y1="28" x2="148" y2="180" stroke="#e11d48" stroke-width="2" stroke-dasharray="5,3"/>
+<text x="138" y="20" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">A</text>
+<text x="33" y="185" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">B</text>
+<text x="290" y="185" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">C</text>
+<text x="148" y="196" text-anchor="middle" font-size="13" font-weight="700" fill="#be123c">D</text>
+<text x="77.5" y="104.0" text-anchor="end" font-size="11.5" font-weight="600" fill="#334155">6 cm</text>
+<text x="222.0" y="104.0" text-anchor="start" font-size="11.5" font-weight="600" fill="#334155">8 cm</text>
+<text x="161.5" y="204" text-anchor="middle" font-size="11.5" font-weight="700" fill="#1e3a8a">BC = 7 cm</text>
+</svg>
+          <div class="opts-grid">
+            <label class="opt-item" id="p1-lbl-9-0">
+              <input type="radio" name="p1-9" value="0">
+              <span class="opt-letter">A.</span>
+              <span class="opt-text">$3\text{ cm}$.</span>
+            </label>
+            <label class="opt-item" id="p1-lbl-9-1">
+              <input type="radio" name="p1-9" value="1">
+              <span class="opt-letter">B.</span>
+              <span class="opt-text">$4\text{ cm}$.</span>
+            </label>
+            <label class="opt-item" id="p1-lbl-9-2">
+              <input type="radio" name="p1-9" value="2">
+              <span class="opt-letter">C.</span>
+              <span class="opt-text">$3{,}5\text{ cm}$.</span>
+            </label>
+            <label class="opt-item" id="p1-lbl-9-3">
+              <input type="radio" name="p1-9" value="3">
+              <span class="opt-letter">D.</span>
+              <span class="opt-text">$5{,}25\text{ cm}$.</span>
+            </label></div>
+          <div class="feedback" id="p1-fb-9"></div>
+        </div>
+        <div class="q-card" id="p1-card-10">
+          <div class="q-head"><strong>Câu 11.</strong> Biểu đồ đoạn thẳng biểu diễn số chiếc xe đạp một cửa hàng bán được trong $5$ tháng đầu năm. Số xe đạp bán được giảm so với tháng liền trước trong khoảng thời gian nào?</div>
+          <svg viewBox="0 0 480 255" class="exam-svg" role="img" aria-label="Số chiếc xe đạp bán được trong 5 tháng đầu năm">
+<rect x="0" y="0" width="480" height="255" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+<text x="240.0" y="22" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">Số chiếc xe đạp bán được trong 5 tháng đầu năm</text>
+<line x1="56" y1="211.0" x2="454" y2="211.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="48" y="215.0" text-anchor="end" font-size="11" fill="#475569">100</text>
+<line x1="56" y1="186.0" x2="454" y2="186.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="48" y="190.0" text-anchor="end" font-size="11" fill="#475569">110</text>
+<line x1="56" y1="161.0" x2="454" y2="161.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="48" y="165.0" text-anchor="end" font-size="11" fill="#475569">120</text>
+<line x1="56" y1="136.0" x2="454" y2="136.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="48" y="140.0" text-anchor="end" font-size="11" fill="#475569">130</text>
+<line x1="56" y1="111.0" x2="454" y2="111.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="48" y="115.0" text-anchor="end" font-size="11" fill="#475569">140</text>
+<line x1="56" y1="86.0" x2="454" y2="86.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="48" y="90.0" text-anchor="end" font-size="11" fill="#475569">150</text>
+<line x1="56" y1="61.0" x2="454" y2="61.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="48" y="65.0" text-anchor="end" font-size="11" fill="#475569">160</text>
+<line x1="56" y1="36.0" x2="454" y2="36.0" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+<text x="48" y="40.0" text-anchor="end" font-size="11" fill="#475569">170</text>
+<line x1="56" y1="36" x2="56" y2="211" stroke="#64748b" stroke-width="1.5"/>
+<line x1="56" y1="211" x2="454" y2="211" stroke="#64748b" stroke-width="1.5"/>
+<text x="16" y="123.5" text-anchor="middle" font-size="11" font-weight="600" fill="#475569" transform="rotate(-90 16 123.5)">Số chiếc</text>
+<polyline points="95.8,161.0 175.4,123.5 255.0,86.0 334.6,111.0 414.2,61.0" fill="none" stroke="#2563eb" stroke-width="2.8" stroke-linejoin="round"/>
+<circle cx="95.8" cy="161.0" r="4.5" fill="#1d4ed8" stroke="#fff" stroke-width="1.8"/>
+<text x="95.8" y="151.0" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">120</text>
+<text x="95.8" y="229" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">Tháng 1</text>
+<circle cx="175.4" cy="123.5" r="4.5" fill="#1d4ed8" stroke="#fff" stroke-width="1.8"/>
+<text x="175.4" y="113.5" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">135</text>
+<text x="175.4" y="229" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">Tháng 2</text>
+<circle cx="255.0" cy="86.0" r="4.5" fill="#1d4ed8" stroke="#fff" stroke-width="1.8"/>
+<text x="255.0" y="76.0" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">150</text>
+<text x="255.0" y="229" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">Tháng 3</text>
+<circle cx="334.6" cy="111.0" r="4.5" fill="#1d4ed8" stroke="#fff" stroke-width="1.8"/>
+<text x="334.6" y="101.0" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">140</text>
+<text x="334.6" y="229" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">Tháng 4</text>
+<circle cx="414.2" cy="61.0" r="4.5" fill="#1d4ed8" stroke="#fff" stroke-width="1.8"/>
+<text x="414.2" y="51.0" text-anchor="middle" font-size="11" font-weight="700" fill="#1e293b">160</text>
+<text x="414.2" y="229" text-anchor="middle" font-size="11.5" font-weight="600" fill="#334155">Tháng 5</text>
+</svg>
+          <div class="opts-grid">
+            <label class="opt-item" id="p1-lbl-10-0">
+              <input type="radio" name="p1-10" value="0">
+              <span class="opt-letter">A.</span>
+              <span class="opt-text">Từ tháng 1 đến tháng 2.</span>
+            </label>
+            <label class="opt-item" id="p1-lbl-10-1">
+              <input type="radio" name="p1-10" value="1">
+              <span class="opt-letter">B.</span>
+              <span class="opt-text">Từ tháng 2 đến tháng 3.</span>
+            </label>
+            <label class="opt-item" id="p1-lbl-10-2">
+              <input type="radio" name="p1-10" value="2">
+              <span class="opt-letter">C.</span>
+              <span class="opt-text">Từ tháng 4 đến tháng 5.</span>
+            </label>
+            <label class="opt-item" id="p1-lbl-10-3">
+              <input type="radio" name="p1-10" value="3">
+              <span class="opt-letter">D.</span>
+              <span class="opt-text">Từ tháng 3 đến tháng 4.</span>
+            </label></div>
+          <div class="feedback" id="p1-fb-10"></div>
+        </div>
+        <div class="q-card" id="p1-card-11">
+          <div class="q-head"><strong>Câu 12.</strong> Khảo sát $50$ học sinh về loài hoa yêu thích nhất: Hồng ($20$), Cúc ($10$), Lan ($15$), Sen ($5$). Khi biểu diễn bằng biểu đồ hình quạt tròn, tỉ lệ phần trăm của hình quạt biểu diễn số học sinh thích hoa lan là</div>
+          
+          <div class="opts-grid">
+            <label class="opt-item" id="p1-lbl-11-0">
+              <input type="radio" name="p1-11" value="0">
+              <span class="opt-letter">A.</span>
+              <span class="opt-text">$15\%$.</span>
+            </label>
+            <label class="opt-item" id="p1-lbl-11-1">
+              <input type="radio" name="p1-11" value="1">
+              <span class="opt-letter">B.</span>
+              <span class="opt-text">$20\%$.</span>
+            </label>
+            <label class="opt-item" id="p1-lbl-11-2">
+              <input type="radio" name="p1-11" value="2">
+              <span class="opt-letter">C.</span>
+              <span class="opt-text">$25\%$.</span>
+            </label>
+            <label class="opt-item" id="p1-lbl-11-3">
+              <input type="radio" name="p1-11" value="3">
+              <span class="opt-letter">D.</span>
+              <span class="opt-text">$30\%$.</span>
+            </label></div>
+          <div class="feedback" id="p1-fb-11"></div>
+        </div>
+
+  <!-- PHẦN II -->
+  <div class="part-banner">
+    PHẦN II. Trắc nghiệm Đúng / Sai (2,0 điểm)
+    <span class="part-note">Gồm 2 câu (mỗi câu 4 ý a, b, c, d). Cách tính điểm mỗi câu: đúng 1 ý = 0,1đ; 2 ý = 0,25đ; 3 ý = 0,5đ; 4 ý = 1,0đ.</span>
+  </div>
+  
+        <div class="q-card" id="p2-card-0">
+          <div class="q-head"><strong>Câu 1.</strong> Cho các phép nhân và phép chia: $M = (2x - 5y)(y^2 - 2xy)$; $N = (x - y)(x^2 - xy - y^2)$; $P = (2x^4y^2 - 3x^2y^3) : (-x^2y)$; $Q = (12x^3y - 4x^2y + 2xy^2) : (4xy)$.</div>
+          
+          <div class="tf-list">
+            <div class="tf-row" id="p2-row-0-0">
+              <div class="tf-stmt"><strong>a)</strong> Đa thức $M$ có bậc bằng $3$.</div>
+              <div class="tf-choices">
+                <label class="tf-btn"><input type="radio" name="p2-0-0" value="true"> Đúng</label>
+                <label class="tf-btn"><input type="radio" name="p2-0-0" value="false"> Sai</label>
+              </div>
+              <div class="tf-fb" id="p2-fb-0-0"></div>
+            </div>
+            <div class="tf-row" id="p2-row-0-1">
+              <div class="tf-stmt"><strong>b)</strong> Bậc của đa thức $Q$ bằng $2$.</div>
+              <div class="tf-choices">
+                <label class="tf-btn"><input type="radio" name="p2-0-1" value="true"> Đúng</label>
+                <label class="tf-btn"><input type="radio" name="p2-0-1" value="false"> Sai</label>
+              </div>
+              <div class="tf-fb" id="p2-fb-0-1"></div>
+            </div>
+            <div class="tf-row" id="p2-row-0-2">
+              <div class="tf-stmt"><strong>c)</strong> Đa thức $N$ có bậc bằng $2$ và giá trị tại $x = 3; y = -2$ là $36$.</div>
+              <div class="tf-choices">
+                <label class="tf-btn"><input type="radio" name="p2-0-2" value="true"> Đúng</label>
+                <label class="tf-btn"><input type="radio" name="p2-0-2" value="false"> Sai</label>
+              </div>
+              <div class="tf-fb" id="p2-fb-0-2"></div>
+            </div>
+            <div class="tf-row" id="p2-row-0-3">
+              <div class="tf-stmt"><strong>d)</strong> Đa thức $P$ có bậc bằng $3$ và giá trị tại $x = 2; y = -1$ là $-11$.</div>
+              <div class="tf-choices">
+                <label class="tf-btn"><input type="radio" name="p2-0-3" value="true"> Đúng</label>
+                <label class="tf-btn"><input type="radio" name="p2-0-3" value="false"> Sai</label>
+              </div>
+              <div class="tf-fb" id="p2-fb-0-3"></div>
+            </div></div>
+          <div class="p2-score-line" id="p2-sc-0"></div>
+        </div>
+        <div class="q-card" id="p2-card-1">
+          <div class="q-head"><strong>Câu 2.</strong> Cho $\triangle ABC$ có $AB = 4\text{ cm}$, $BC = 8\text{ cm}$, $AC = 6\text{ cm}$. Một đường thẳng song song với $BC$ cắt $AB$ và $AC$ theo thứ tự tại $M, N$ sao cho $BM = AM$.</div>
+          <svg viewBox="0 0 320 210" class="exam-svg exam-svg-sm">
+<rect x="0" y="0" width="320" height="210" rx="12" fill="#f8fafc" stroke="#e2e8f0"/>
+<polygon points="150,26 45,182 275,182" fill="#eef2ff" stroke="#1e3a8a" stroke-width="2"/>
+<line x1="102.8" y1="96.2" x2="206.2" y2="96.2" stroke="#0284c7" stroke-width="2.2"/>
+<text x="150" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">A</text>
+<text x="33" y="188" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">B</text>
+<text x="287" y="188" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">C</text>
+<text x="89.8" y="100.2" text-anchor="middle" font-size="13" font-weight="700" fill="#0369a1">M</text>
+<text x="219.2" y="100.2" text-anchor="middle" font-size="13" font-weight="700" fill="#0369a1">N</text>
+<text x="254.6" y="139.1" text-anchor="start" font-size="11.5" font-weight="600" fill="#334155">AC = 6 cm</text>
+<text x="160.0" y="200" text-anchor="middle" font-size="12" font-weight="700" fill="#1e3a8a">8 cm</text>
+</svg>
+          <div class="tf-list">
+            <div class="tf-row" id="p2-row-1-0">
+              <div class="tf-stmt"><strong>a)</strong> $\dfrac{AM}{AB} = \dfrac{AN}{AC} = \dfrac{MN}{BC}$.</div>
+              <div class="tf-choices">
+                <label class="tf-btn"><input type="radio" name="p2-1-0" value="true"> Đúng</label>
+                <label class="tf-btn"><input type="radio" name="p2-1-0" value="false"> Sai</label>
+              </div>
+              <div class="tf-fb" id="p2-fb-1-0"></div>
+            </div>
+            <div class="tf-row" id="p2-row-1-1">
+              <div class="tf-stmt"><strong>b)</strong> $\triangle ABC \backsim \triangle ANM$.</div>
+              <div class="tf-choices">
+                <label class="tf-btn"><input type="radio" name="p2-1-1" value="true"> Đúng</label>
+                <label class="tf-btn"><input type="radio" name="p2-1-1" value="false"> Sai</label>
+              </div>
+              <div class="tf-fb" id="p2-fb-1-1"></div>
+            </div>
+            <div class="tf-row" id="p2-row-1-2">
+              <div class="tf-stmt"><strong>c)</strong> $MN = 4\text{ cm}$.</div>
+              <div class="tf-choices">
+                <label class="tf-btn"><input type="radio" name="p2-1-2" value="true"> Đúng</label>
+                <label class="tf-btn"><input type="radio" name="p2-1-2" value="false"> Sai</label>
+              </div>
+              <div class="tf-fb" id="p2-fb-1-2"></div>
+            </div>
+            <div class="tf-row" id="p2-row-1-3">
+              <div class="tf-stmt"><strong>d)</strong> Chu vi tam giác $AMN$ bằng hai lần chu vi tam giác $ABC$.</div>
+              <div class="tf-choices">
+                <label class="tf-btn"><input type="radio" name="p2-1-3" value="true"> Đúng</label>
+                <label class="tf-btn"><input type="radio" name="p2-1-3" value="false"> Sai</label>
+              </div>
+              <div class="tf-fb" id="p2-fb-1-3"></div>
+            </div></div>
+          <div class="p2-score-line" id="p2-sc-1"></div>
+        </div>
+
+  <!-- PHẦN III -->
+  <div class="part-banner">
+    PHẦN III. Trắc nghiệm trả lời ngắn (2,0 điểm)
+    <span class="part-note">Gồm 4 câu, mỗi câu trả lời đúng được 0,5 điểm (chấp nhận dấu phẩy hoặc dấu chấm thập phân).</span>
+  </div>
+  
+        <div class="q-card" id="p3-card-0">
+          <div class="q-head"><strong>Câu 1.</strong> Thực hiện phép chia $(3x^3y^2 - x^2y^3 + 2xy^2) : (-2xy^2)$. Hệ số của $x^2$ trong thương bằng bao nhiêu?</div>
+          
+          <div class="sa-wrap">
+            <label for="p3-in-0">Đáp số:</label>
+            <input type="text" id="p3-in-0" class="sa-input" placeholder="Nhập số (vd: 6 hoặc 12,5)" autocomplete="off">
+          </div>
+          <div class="feedback" id="p3-fb-0"></div>
+        </div>
+        <div class="q-card" id="p3-card-1">
+          <div class="q-head"><strong>Câu 2.</strong> Cho hình thang cân $ABCD$ ($AB \parallel CD, AB < CD$) có $\widehat{D} = \widehat{A} - 40^\circ$. Tính số đo góc $B$ (đơn vị: độ).</div>
+          
+          <div class="sa-wrap">
+            <label for="p3-in-1">Đáp số:</label>
+            <input type="text" id="p3-in-1" class="sa-input" placeholder="Nhập số (vd: 6 hoặc 12,5)" autocomplete="off">
+          </div>
+          <div class="feedback" id="p3-fb-1"></div>
+        </div>
+        <div class="q-card" id="p3-card-2">
+          <div class="q-head"><strong>Câu 3.</strong> Tìm $x$, biết $(x + 3)^2 - (x - 1)^2 = 24$.</div>
+          
+          <div class="sa-wrap">
+            <label for="p3-in-2">Đáp số:</label>
+            <input type="text" id="p3-in-2" class="sa-input" placeholder="Nhập số (vd: 6 hoặc 12,5)" autocomplete="off">
+          </div>
+          <div class="feedback" id="p3-fb-2"></div>
+        </div>
+        <div class="q-card" id="p3-card-3">
+          <div class="q-head"><strong>Câu 4.</strong> Cho tam giác $ABC$ có $AB = 12\text{ cm}$, $AC = 9\text{ cm}$. Lấy điểm $D$ trên cạnh $BC$ sao cho $BD = 4\text{ cm}$, $DC = 8\text{ cm}$. Qua $D$ kẻ đường thẳng song song với $AC$ cắt $AB$ tại $F$ và đường thẳng song song với $AB$ cắt $AC$ tại $E$. Tính chu vi tứ giác $AFDE$ (đơn vị: $\text{cm}$).</div>
+          
+          <div class="sa-wrap">
+            <label for="p3-in-3">Đáp số:</label>
+            <input type="text" id="p3-in-3" class="sa-input" placeholder="Nhập số (vd: 6 hoặc 12,5)" autocomplete="off">
+          </div>
+          <div class="feedback" id="p3-fb-3"></div>
+        </div>
+
+  <div class="action-bar">
+    <div style="font-weight:700;color:#1e293b;">Hoàn thành Phần I – III (tối đa 7,0 điểm trắc nghiệm)</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <button type="button" class="btn-grade" onclick="gradeExam()">✅ Nộp bài &amp; Chấm điểm</button>
+      <button type="button" class="btn-reset" onclick="resetExam()">🔄 Làm lại đề</button>
+    </div>
+  </div>
+
+  <!-- PHẦN IV -->
+  <div class="part-banner">
+    PHẦN IV. Tự luận (3,0 điểm)
+    <span class="part-note">Em tự làm ra giấy rồi bấm “Xem lời giải chi tiết” ở từng câu để đối chiếu cách trình bày.</span>
+  </div>
+  
+        <div class="q-card">
+          <div class="q-head"><strong>Câu 1 (0,75 điểm):</strong> Tìm $x$, biết:
+                <div class="sub-q">a) $2x^2 + x = 0$. <em>(0,5 điểm)</em></div>
+                <div class="sub-q">b) $x^2 - 5x + 6 = 0$. <em>(0,25 điểm)</em></div></div>
+          <button type="button" class="btn-toggle-sol" onclick="toggleSol(0)">
+            <span id="sol-btn-txt-0">👁️ Xem lời giải chi tiết</span>
+          </button>
+          <div class="essay-sol" id="essay-sol-0" style="display:none;">
+            <div class="sol-title">Hướng dẫn giải chi tiết</div>
+            <p><strong>a)</strong> $2x^2 + x = 0 \Rightarrow x(2x + 1) = 0 \Rightarrow x = 0$ hoặc $x = -\dfrac{1}{2}$.</p>
+                <p><strong>b)</strong> $x^2 - 5x + 6 = (x - 2)(x - 3) = 0 \Rightarrow x = 2$ hoặc $x = 3$.</p>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-head"><strong>Câu 2 (0,75 điểm):</strong> Một trường THCS có $40$ lớp. Biết mỗi lớp không dưới $30$ học sinh và không vượt quá $35$ học sinh. Trong bảng số liệu sau đây, có $1$ khối đã ghi sai số liệu về số học sinh trong khối:
+                <table class="mini-table">
+                  <tr><th>Khối</th><td>6</td><td>7</td><td>8</td><td>9</td></tr>
+                  <tr><th>Số lớp của khối</th><td>10</td><td>10</td><td>10</td><td>10</td></tr>
+                  <tr><th>Số học sinh trong khối</th><td>340</td><td>330</td><td>294</td><td>325</td></tr>
+                </table>
+                <div class="sub-q">a) Khối nào bị ghi sai số liệu về số học sinh trong khối? Vì sao? <em>(0,25 điểm)</em></div>
+                <div class="sub-q">b) Biết tổng số học sinh của trường là $1\,331$ học sinh. Nhận định “Khối 8 có số học sinh ít nhất trong trường” là đúng hay sai? Vì sao? <em>(0,25 điểm)</em></div>
+                <div class="sub-q">c) Tính số trung bình cộng số học sinh mỗi lớp tại trường THCS đó (làm tròn đến chữ số hàng đơn vị). <em>(0,25 điểm)</em></div></div>
+          <button type="button" class="btn-toggle-sol" onclick="toggleSol(1)">
+            <span id="sol-btn-txt-1">👁️ Xem lời giải chi tiết</span>
+          </button>
+          <div class="essay-sol" id="essay-sol-1" style="display:none;">
+            <div class="sol-title">Hướng dẫn giải chi tiết</div>
+            <p><strong>a)</strong> Mỗi khối có $10$ lớp, mỗi lớp từ $30$ đến $35$ HS nên số HS mỗi khối phải từ $300$ đến $350$. Khối 8 ghi $294 < 300$ nên <strong>Khối 8 bị ghi sai số liệu</strong>.</p>
+                <p><strong>b)</strong> Số học sinh thật của khối 8 là: $1331 - (340 + 330 + 325) = 336$ (học sinh).<br>
+                Vì $325 < 330 < 336 < 340$ nên Khối 9 ít nhất. Vậy nhận định trên là <strong>sai</strong>.</p>
+                <p><strong>c)</strong> Số học sinh trung bình mỗi lớp: $\dfrac{1331}{40} = 33{,}275 \approx 33$ (học sinh).</p>
+          </div>
+        </div>
+        <div class="q-card">
+          <div class="q-head"><strong>Câu 3 (1,5 điểm):</strong> Cho hình chữ nhật $ABCD$. Từ $A$ vẽ $AH \perp BD$ ($H \in BD$). Gọi $I, K, F$ theo thứ tự là trung điểm của $AH, BH, CD$.
+                <div class="sub-q">a) Chứng minh $KI \parallel AB$. <em>(0,5 điểm)</em></div>
+                <div class="sub-q">b) Chứng minh tứ giác $DIKF$ là hình bình hành. <em>(0,5 điểm)</em></div>
+                <div class="sub-q">c) Chứng minh $\widehat{AKF} = 90^\circ$. <em>(0,25 điểm)</em></div>
+                <div class="sub-q">d) Tính diện tích tam giác $AKB$ biết $AB = 20\text{ cm}$, $AD = 15\text{ cm}$. <em>(0,25 điểm)</em></div></div>
+          <button type="button" class="btn-toggle-sol" onclick="toggleSol(2)">
+            <span id="sol-btn-txt-2">👁️ Xem lời giải chi tiết</span>
+          </button>
+          <div class="essay-sol" id="essay-sol-2" style="display:none;">
+            <div class="sol-title">Hướng dẫn giải chi tiết</div>
+            <p><strong>a)</strong> Trong $\triangle AHB$, $I, K$ lần lượt là trung điểm của $AH, BH$ nên $IK$ là đường trung bình $\Rightarrow KI \parallel AB$.</p>
+                <p><strong>b)</strong> Ta có $IK \parallel AB, IK = \dfrac{1}{2}AB$. Mặt khác $ABCD$ là hình chữ nhật và $F$ là trung điểm $CD$ nên $DF \parallel AB, DF = \dfrac{1}{2}CD = \dfrac{1}{2}AB$.<br>
+                Suy ra $IK \parallel DF$ và $IK = DF \Rightarrow DIKF$ là <strong>hình bình hành</strong>.</p>
+                <p><strong>c)</strong> Vì $IK \parallel AB$ và $AB \perp AD$ nên $KI \perp AD$. Lại có $AH \perp DK$. Trong $\triangle ADK$, hai đường cao $KI$ và $AH$ cắt nhau tại $I$ nên $I$ là trực tâm $\Rightarrow DI \perp AK$.<br>
+                Vì $DIKF$ là hình bình hành nên $KF \parallel DI \Rightarrow KF \perp AK$, hay $\widehat{AKF} = 90^\circ$.</p>
+                <p><strong>d)</strong> $\triangle ABD$ vuông tại $A$ nên $BD = \sqrt{20^2 + 15^2} = 25\text{ cm}$.<br>
+                $AH = \dfrac{AB \cdot AD}{BD} = \dfrac{20 \cdot 15}{25} = 12\text{ cm}$.<br>
+                $\triangle AHB$ vuông tại $H \Rightarrow BH = \sqrt{20^2 - 12^2} = 16\text{ cm} \Rightarrow BK = \dfrac{1}{2}BH = 8\text{ cm}$.<br>
+                $S_{AKB} = \dfrac{1}{2}AH \cdot BK = \dfrac{1}{2} \cdot 12 \cdot 8 = 48\text{ cm}^2$.</p>
+          </div>
+        </div>
+
+  <div class="bottom-nav">
+    <a class="nav-btn" href="de-03.html">← Đề số 3</a>
+    <a class="nav-btn" href="../index.html">🏠 Về trang chủ Toán 8</a>
+    <a class="nav-btn" href="de-05.html">Đề số 5 →</a>
+  </div>
+</main>
+
+<footer class="footer">
+  <div><strong>Trang Học Tập Toán 8 — SGK Kết nối tri thức với cuộc sống</strong></div>
+  <div>Biên soạn &amp; hướng dẫn: <strong>GV: Phạm Duy Tùng</strong> • Năm học 2026 – 2027</div>
+</footer>
+
+<script>
+const ANSWER_KEY = {"p1": [{"ans": 0, "exp": "Các hạng tử có bậc lần lượt là $5, 4, 6, 0$. Bậc của đa thức là $6$."}, {"ans": 2, "exp": "$-x^2y^3z$ có bậc $2 + 3 + 1 = 6$."}, {"ans": 1, "exp": "Hai đơn thức đồng dạng khi có cùng phần biến: $m + 1 = 4 \\Rightarrow m = 3$."}, {"ans": 3, "exp": "$x^2 - x + \\dfrac{1}{4} = x^2 - 2\\cdot x\\cdot \\dfrac{1}{2} + \\left(\\dfrac{1}{2}\\right)^2 = \\left(x - \\dfrac{1}{2}\\right)^2$."}, {"ans": 2, "exp": "$(a - 4)^3 = a^3 - 3a^2\\cdot 4 + 3a\\cdot 16 - 4^3 = a^3 - 12a^2 + 48a - 64$."}, {"ans": 0, "exp": "Theo định nghĩa, hình chữ nhật là tứ giác có bốn góc vuông."}, {"ans": 3, "exp": "Nửa chu vi hình bình hành $AB + BC = 30 : 2 = 15\\text{ cm}$. Mà $AB + BC + AC = 24 \\Rightarrow AC = 24 - 15 = 9\\text{ cm}$."}, {"ans": 0, "exp": "Theo tính chất đường phân giác trong tam giác: $\\dfrac{DB}{DC} = \\dfrac{AB}{AC}$."}, {"ans": 1, "exp": "$\\dfrac{DB}{DC} = \\dfrac{AB}{AC} = \\dfrac{4}{6} = \\dfrac{2}{3}$."}, {"ans": 1, "exp": "$\\dfrac{DB}{DC} = \\dfrac{6}{8} = \\dfrac{3}{4} \\Rightarrow \\dfrac{DC}{BC} = \\dfrac{4}{7} \\Rightarrow DC = \\dfrac{4}{7}\\cdot 7 = 4\\text{ cm}$."}, {"ans": 3, "exp": "Từ tháng 3 sang tháng 4, đoạn thẳng đi xuống (giảm từ $150$ xuống $140$ chiếc)."}, {"ans": 3, "exp": "Tỉ lệ học sinh thích hoa lan là $\\dfrac{15}{50}\\cdot 100\\% = 30\\%$."}], "p2": [[{"ans": true, "exp": "$M = -4x^2y + 12xy^2 - 5y^3$ có bậc $3$."}, {"ans": true, "exp": "$Q = 3x^2 - x + \\dfrac{1}{2}y$ có bậc $2$."}, {"ans": false, "exp": "$N = x^3 - 2x^2y + y^3$ có bậc $3$ (và giá trị tại $x=3, y=-2$ là $55$)."}, {"ans": false, "exp": "$P = -2x^2y + 3y^2$ có bậc $3$, nhưng tại $x=2, y=-1$ thì $P = -2\\cdot 4\\cdot(-1) + 3 = 11 \\ne -11$."}], [{"ans": true, "exp": "Theo hệ quả của định lí Thalès vì $MN \\parallel BC$."}, {"ans": false, "exp": "Phải viết đúng thứ tự đỉnh tương ứng: $\\triangle ABC \\backsim \\triangle AMN$ (không phải $\\triangle ANM$)."}, {"ans": true, "exp": "$M$ là trung điểm $AB$ nên $MN = \\dfrac{1}{2}BC = 4\\text{ cm}$."}, {"ans": false, "exp": "Tỉ số đồng dạng là $\\dfrac{1}{2}$ nên chu vi $\\triangle AMN$ bằng một nửa chu vi $\\triangle ABC$ ($9\\text{ cm}$ so với $18\\text{ cm}$)."}]], "p3": [{"ans": ["-1,5", "-1.5", "-3/2"], "display": "-1,5", "exp": "Thương là $-1{,}5x^2 + 0{,}5xy - 1$. Hệ số của $x^2$ là $-1{,}5$."}, {"ans": ["110"], "display": "110", "exp": "$AB \\parallel CD \\Rightarrow \\widehat{A} + \\widehat{D} = 180^\\circ \\Rightarrow 2\\widehat{A} - 40^\\circ = 180^\\circ \\Rightarrow \\widehat{A} = 110^\\circ$. Hình thang cân có $\\widehat{B} = \\widehat{A} = 110^\\circ$."}, {"ans": ["2"], "display": "2", "exp": "$(x^2 + 6x + 9) - (x^2 - 2x + 1) = 24 \\Rightarrow 8x + 8 = 24 \\Rightarrow x = 2$."}, {"ans": ["22"], "display": "22", "exp": "$BC = 12\\text{ cm}$. Theo định lí Thalès: $\\dfrac{BF}{12} = \\dfrac{4}{12} \\Rightarrow BF = 4 \\Rightarrow AF = 8\\text{ cm}$; $\\dfrac{CE}{9} = \\dfrac{8}{12} \\Rightarrow CE = 6 \\Rightarrow AE = 3\\text{ cm}$. $AFDE$ là hình bình hành nên chu vi $2(8 + 3) = 22\\text{ cm}$."}]};
+const LETTERS = ['A', 'B', 'C', 'D'];
+let secondsLeft = 90 * 60;
+let timerId = null;
+
+function formatTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+}
+
+function toggleTimer() {
+  const btn = document.getElementById('timerBtn');
+  if (timerId) {
+    clearInterval(timerId);
+    timerId = null;
+    btn.textContent = 'Tiếp tục';
+  } else {
+    btn.textContent = 'Tạm dừng';
+    timerId = setInterval(() => {
+      if (secondsLeft > 0) {
+        secondsLeft--;
+        document.getElementById('timerDisplay').textContent = formatTime(secondsLeft);
+      } else {
+        clearInterval(timerId);
+        timerId = null;
+        btn.textContent = 'Hết giờ';
+      }
+    }, 1000);
+  }
+}
+
+function resetTimer() {
+  if (timerId) { clearInterval(timerId); timerId = null; }
+  secondsLeft = 90 * 60;
+  document.getElementById('timerDisplay').textContent = formatTime(secondsLeft);
+  document.getElementById('timerBtn').textContent = 'Bắt đầu';
+}
+
+function normNum(s) {
+  return String(s || '').trim().replace(/\s+/g, '').replace(',', '.');
+}
+
+function gradeExam() {
+  let s1 = 0, c1 = 0;
+  ANSWER_KEY.p1.forEach((item, idx) => {
+    const checked = document.querySelector('input[name="p1-' + idx + '"]:checked');
+    for (let o = 0; o < 4; o++) {
+      const el = document.getElementById('p1-lbl-' + idx + '-' + o);
+      el.classList.remove('is-correct', 'is-wrong');
+    }
+    const fb = document.getElementById('p1-fb-' + idx);
+    document.getElementById('p1-lbl-' + idx + '-' + item.ans).classList.add('is-correct');
+    if (checked && Number(checked.value) === item.ans) {
+      s1 += 0.25;
+      c1++;
+      fb.innerHTML = '<div class="fb-ok"><strong>Chính xác (+0,25đ)!</strong> ' + item.exp + '</div>';
+    } else {
+      if (checked) {
+        document.getElementById('p1-lbl-' + idx + '-' + checked.value).classList.add('is-wrong');
+      }
+      fb.innerHTML = '<div class="fb-err"><strong>Chưa đúng.</strong> Đáp án đúng: <strong>' + LETTERS[item.ans] + '</strong>. ' + item.exp + '</div>';
+    }
+  });
+
+  let s2 = 0;
+  const rubric = [0, 0.1, 0.25, 0.5, 1.0];
+  ANSWER_KEY.p2.forEach((qItems, qIdx) => {
+    let correctSub = 0;
+    qItems.forEach((sub, sIdx) => {
+      const row = document.getElementById('p2-row-' + qIdx + '-' + sIdx);
+      const fb = document.getElementById('p2-fb-' + qIdx + '-' + sIdx);
+      row.classList.remove('is-correct', 'is-wrong');
+      const checked = document.querySelector('input[name="p2-' + qIdx + '-' + sIdx + '"]:checked');
+      const expectedStr = sub.ans ? 'Đúng' : 'Sai';
+      if (checked && (checked.value === 'true') === sub.ans) {
+        correctSub++;
+        row.classList.add('is-correct');
+        fb.innerHTML = '<span style="color:#15803d;font-weight:700;">✓ Đúng (' + expectedStr + ').</span> ' + sub.exp;
+      } else {
+        row.classList.add('is-wrong');
+        fb.innerHTML = '<span style="color:#b91c1c;font-weight:700;">✗ Đáp án: ' + expectedStr + '.</span> ' + sub.exp;
+      }
+    });
+    const qScore = rubric[correctSub];
+    s2 += qScore;
+    document.getElementById('p2-sc-' + qIdx).textContent =
+      'Kết quả Câu ' + (qIdx + 1) + ': Đúng ' + correctSub + '/4 ý → ' + qScore.toFixed(2).replace('.', ',') + ' điểm';
+  });
+
+  let s3 = 0, c3 = 0;
+  ANSWER_KEY.p3.forEach((item, idx) => {
+    const inp = document.getElementById('p3-in-' + idx);
+    const fb = document.getElementById('p3-fb-' + idx);
+    inp.classList.remove('is-correct', 'is-wrong');
+    const val = normNum(inp.value);
+    const ok = item.ans.some(a => normNum(a) === val);
+    if (ok && val !== '') {
+      s3 += 0.5;
+      c3++;
+      inp.classList.add('is-correct');
+      fb.innerHTML = '<div class="fb-ok"><strong>Chính xác (+0,5đ)!</strong> ' + item.exp + '</div>';
+    } else {
+      inp.classList.add('is-wrong');
+      fb.innerHTML = '<div class="fb-err"><strong>Chưa đúng.</strong> Đáp số đúng: <strong>' + item.display + '</strong>. ' + item.exp + '</div>';
+    }
+  });
+
+  const total = s1 + s2 + s3;
+  const panel = document.getElementById('resultPanel');
+  panel.style.display = 'block';
+  document.getElementById('totalScoreText').textContent =
+    'Điểm trắc nghiệm: ' + total.toFixed(2).replace('.', ',') + ' / 7,00 điểm';
+  document.getElementById('scoreBreakdown').innerHTML =
+    '<div class="result-chip">Phần I: ' + c1 + '/12 câu (' + s1.toFixed(2).replace('.', ',') + 'đ)</div>' +
+    '<div class="result-chip">Phần II: ' + s2.toFixed(2).replace('.', ',') + ' / 2,00đ</div>' +
+    '<div class="result-chip">Phần III: ' + c3 + '/4 câu (' + s3.toFixed(2).replace('.', ',') + 'đ)</div>';
+
+  if (window.MathJax && MathJax.typesetPromise) {
+    MathJax.typesetPromise();
+  }
+  panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function resetExam() {
+  document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+  document.querySelectorAll('.sa-input').forEach(i => { i.value = ''; i.classList.remove('is-correct', 'is-wrong'); });
+  document.querySelectorAll('.opt-item, .tf-row').forEach(e => e.classList.remove('is-correct', 'is-wrong'));
+  document.querySelectorAll('.feedback, .tf-fb, .p2-score-line').forEach(e => e.innerHTML = '');
+  document.getElementById('resultPanel').style.display = 'none';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleSol(idx) {
+  const box = document.getElementById('essay-sol-' + idx);
+  const txt = document.getElementById('sol-btn-txt-' + idx);
+  if (box.style.display === 'none') {
+    box.style.display = 'block';
+    txt.textContent = '🙈 Ẩn lời giải chi tiết';
+    if (window.MathJax && MathJax.typesetPromise) {
+      MathJax.typesetPromise([box]);
+    }
+  } else {
+    box.style.display = 'none';
+    txt.textContent = '👁️ Xem lời giải chi tiết';
+  }
+}
+</script>
+</body>
+</html>
