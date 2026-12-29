@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bài 23. Phép cộng và phép trừ phân thức đại số — Toán 8 KNTT | GV: Phạm Duy Tùng</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['$','$'], ['\\(','\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] },
+  svg: { fontCache: 'global' }
+};
+</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+<style>
+:root {
+  --primary: #1e3a8a;
+  --primary-2: #3730a3;
+  --accent: #0284c7;
+  --accent-soft: #e0f2fe;
+  --emerald: #0f766e;
+  --emerald-soft: #ccfbf1;
+  --amber: #b45309;
+  --amber-soft: #fef3c7;
+  --ok: #15803d;
+  --ok-bg: #dcfce7;
+  --err: #b91c1c;
+  --err-bg: #fee2e2;
+  --bg: #f1f5f9;
+  --card: #ffffff;
+  --text: #0f172a;
+  --muted: #475569;
+  --border: #e2e8f0;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: 'Be Vietnam Pro', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.65;
+  font-size: 16px;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.topbar {
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-2) 60%, #1d4ed8 100%);
+  color: #fff;
+  padding: 14px 20px;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  box-shadow: 0 4px 18px rgba(15, 23, 42, 0.16);
+}
+.topbar-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+.brand:hover { text-decoration: none; opacity: 0.94; }
+.brand-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.18);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.gv-badge {
+  background: rgba(255,255,255,0.16);
+  border: 1px solid rgba(255,255,255,0.35);
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.container {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 22px 18px 56px;
+}
+.lesson-hero {
+  background: linear-gradient(135deg, #1e3a8a 0%, #3730a3 55%, #0369a1 100%);
+  color: #fff;
+  border-radius: 18px;
+  padding: 26px 26px;
+  margin-bottom: 20px;
+  box-shadow: 0 10px 26px rgba(30, 58, 138, 0.2);
+}
+.hero-meta {
+  display: inline-block;
+  background: rgba(255,255,255,0.16);
+  border: 1px solid rgba(255,255,255,0.3);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+.lesson-hero h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.4rem, 2.8vw, 1.95rem);
+  line-height: 1.25;
+}
+.lesson-hero p {
+  margin: 0;
+  color: #e0f2fe;
+  font-size: 0.96rem;
+}
+.tabs-bar {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  background: #fff;
+  padding: 8px;
+  border-radius: 14px;
+  border: 1px solid var(--border);
+  margin-bottom: 20px;
+  box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+}
+@media (max-width: 720px) {
+  .tabs-bar { grid-template-columns: repeat(2, 1fr); }
+}
+.tab-btn {
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.92rem;
+  padding: 11px 10px;
+  border-radius: 10px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.tab-btn:hover { background: #f1f5f9; color: var(--primary); }
+.tab-btn.active {
+  background: linear-gradient(135deg, var(--primary), var(--accent));
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.25);
+}
+.tab-pane { display: none; }
+.tab-pane.active { display: block; }
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 20px 22px;
+  margin-bottom: 16px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+}
+.card h2 {
+  margin: 0 0 12px;
+  font-size: 1.18rem;
+  color: var(--primary);
+}
+.card h3 {
+  margin: 14px 0 8px;
+  font-size: 1.03rem;
+  color: #1e293b;
+}
+.callout {
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 12px 0;
+}
+.callout-rule {
+  background: #eff6ff;
+  border-left: 4px solid #1d4ed8;
+}
+.callout-warn {
+  background: var(--amber-soft);
+  border-left: 4px solid var(--amber);
+}
+.callout-tip {
+  background: #f0fdf4;
+  border-left: 4px solid var(--ok);
+}
+.callout-title {
+  font-weight: 800;
+  margin-bottom: 4px;
+  color: var(--primary);
+}
+.callout-warn .callout-title { color: var(--amber); }
+.callout-tip .callout-title { color: var(--ok); }
+.btn-toggle {
+  background: #eff6ff;
+  color: var(--primary);
+  border: 1px solid #93c5fd;
+  border-radius: 10px;
+  padding: 8px 14px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  margin-top: 8px;
+  font-family: inherit;
+}
+.btn-toggle:hover { background: #dbeafe; }
+.sol-box {
+  display: none;
+  margin-top: 12px;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+.sol-box p { margin: 6px 0; }
+.lab-box {
+  background: linear-gradient(135deg, #f0f9ff, #eef2ff);
+  border: 1.5px solid #93c5fd;
+  border-radius: 14px;
+  padding: 18px 20px;
+  margin-bottom: 16px;
+}
+.lab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  margin: 10px 0;
+}
+.lab-controls input, .lab-controls select {
+  padding: 8px 12px;
+  border: 1.5px solid #94a3b8;
+  border-radius: 9px;
+  font-family: inherit;
+  font-size: 0.96rem;
+}
+.lab-btn {
+  background: var(--primary);
+  color: #fff;
+  border: 0;
+  border-radius: 9px;
+  padding: 9px 16px;
+  font-family: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.lab-out {
+  margin-top: 10px;
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 0.95rem;
+}
+.opts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.opt-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1.5px solid #cbd5e1;
+  border-radius: 10px;
+  cursor: pointer;
+  background: #f8fafc;
+}
+.opt-item:hover { border-color: var(--accent); background: #f0f9ff; }
+.opt-item.is-correct { border-color: var(--ok); background: var(--ok-bg); }
+.opt-item.is-wrong { border-color: var(--err); background: var(--err-bg); }
+.opt-letter { font-weight: 800; color: var(--primary); }
+.feedback { margin-top: 10px; font-size: 0.9rem; }
+.fb-ok { background: var(--ok-bg); color: #14532d; padding: 9px 12px; border-left: 4px solid var(--ok); border-radius: 8px; }
+.fb-err { background: var(--err-bg); color: #7f1d1d; padding: 9px 12px; border-left: 4px solid var(--err); border-radius: 8px; }
+.quiz-bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 18px 0;
+}
+.btn-grade {
+  background: linear-gradient(135deg, #16a34a, #15803d);
+  color: #fff;
+  border: 0;
+  border-radius: 10px;
+  padding: 11px 22px;
+  font-size: 0.98rem;
+  font-weight: 800;
+  cursor: pointer;
+  font-family: inherit;
+}
+.btn-reset {
+  background: #f1f5f9;
+  color: #334155;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+.score-banner {
+  display: none;
+  background: linear-gradient(135deg, #eff6ff, #f0fdf4);
+  border: 2px solid #2563eb;
+  border-radius: 14px;
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  font-weight: 800;
+  font-size: 1.15rem;
+  color: var(--primary);
+}
+.bottom-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+.nav-btn {
+  background: #fff;
+  border: 1px solid #cbd5e1;
+  color: var(--primary);
+  padding: 10px 16px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+.nav-btn:hover { background: var(--primary); color: #fff; text-decoration: none; }
+.footer {
+  margin-top: 44px;
+  background: #0f172a;
+  color: #cbd5e1;
+  padding: 20px 18px;
+  text-align: center;
+  font-size: 0.9rem;
+}
+.footer strong { color: #fff; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="topbar-inner">
+    <a class="brand" href="../index.html">
+      <span class="brand-icon">📐</span>
+      <span>← Trang chủ Toán 8 KNTT</span>
+    </a>
+    <span class="gv-badge">GV: Phạm Duy Tùng</span>
+  </div>
+</header>
+
+<main class="container">
+  <section class="lesson-hero">
+    <div class="hero-meta">Chương VI. Phân thức đại số • Tuần 21–22 • Tiết 82, 85</div>
+    <h1>Bài 23. Phép cộng và phép trừ phân thức đại số</h1>
+    <p>Thực hiện thành thạo phép cộng, phép trừ các phân thức cùng mẫu và khác mẫu; vận dụng tính chất giao hoán, kết hợp và quy tắc dấu ngoặc.</p>
+  </section>
+
+  <div class="tabs-bar" role="tablist">
+    <button type="button" class="tab-btn active" onclick="switchTab(0, this)">1. Lý thuyết trọng tâm</button>
+    <button type="button" class="tab-btn" onclick="switchTab(1, this)">2. Ví dụ mẫu (4)</button>
+    <button type="button" class="tab-btn" onclick="switchTab(2, this)">3. Luyện tập &amp; Thực hành</button>
+    <button type="button" class="tab-btn" onclick="switchTab(3, this)">4. Kiểm tra nhanh (10 câu)</button>
+  </div>
+
+  <!-- TAB 1: LÝ THUYẾT -->
+  <section class="tab-pane active" id="tab-0">
+    
+        <div class="card">
+          <h2>1. Phép cộng hai phân thức</h2>
+          <div class="callout callout-rule">
+            <div class="callout-title">Quy tắc cộng</div>
+            <ul>
+              <li><strong>Cùng mẫu thức:</strong> Cộng các tử thức với nhau và giữ nguyên mẫu thức:
+                $$\dfrac{A}{M} + \dfrac{B}{M} = \dfrac{A + B}{M}$$</li>
+              <li><strong>Khác mẫu thức:</strong> Quy đồng mẫu thức rồi cộng các phân thức có cùng mẫu thức vừa tìm được.</li>
+            </ul>
+          </div>
+          <p><strong>Tính chất:</strong> Phép cộng phân thức có tính chất <em>giao hoán</em>, <em>kết hợp</em> và <em>cộng với $0$</em>.</p>
+        </div>
+
+        <div class="card">
+          <h2>2. Phép trừ hai phân thức &amp; Phân thức đối</h2>
+          <div class="callout callout-rule">
+            <div class="callout-title">Quy tắc trừ</div>
+            <ul>
+              <li><strong>Cùng mẫu thức:</strong> Trừ tử thức của phân thức thứ nhất cho tử thức của phân thức thứ hai và giữ nguyên mẫu thức:
+                $$\dfrac{A}{M} - \dfrac{B}{M} = \dfrac{A - B}{M}$$</li>
+              <li><strong>Khác mẫu thức:</strong> Quy đồng mẫu thức rồi trừ các phân thức cùng mẫu.</li>
+              <li><strong>Phân thức đối</strong> của $\dfrac{A}{B}$ là $-\dfrac{A}{B} = \dfrac{-A}{B} = \dfrac{A}{-B}$, thỏa mãn $\dfrac{A}{B} + \left(-\dfrac{A}{B}\right) = 0$.</li>
+            </ul>
+          </div>
+          <div class="callout callout-warn">
+            <div class="callout-title">Lỗi thường gặp cần tránh</div>
+            <p>Khi trừ tử thức là một đa thức nhiều hạng tử, <strong>phải đặt ngoặc</strong> rồi mới bỏ ngoặc đổi dấu! Ví dụ: $\dfrac{3x}{x+1} - \dfrac{x - 2}{x+1} = \dfrac{3x - (x - 2)}{x+1} = \dfrac{2x + 2}{x+1} = 2$.</p>
+          </div>
+        </div>
+        
+  </section>
+
+  <!-- TAB 2: VÍ DỤ MẪU -->
+  <section class="tab-pane" id="tab-1">
+    
+        <div class="card">
+          <h3>Ví dụ 1. Cộng, trừ hai phân thức cùng mẫu</h3>
+          <div>Tính: a) $\dfrac{2x - 1}{x + 3} + \dfrac{x + 10}{x + 3}$; $\quad$ b) $\dfrac{5x + 2}{x - 1} - \dfrac{3x + 4}{x - 1}$.</div>
+          <button type="button" class="btn-toggle" onclick="toggleBox('ex-sol-0', this)">👁️ Xem lời giải mẫu</button>
+          <div class="sol-box" id="ex-sol-0"><p><strong>a)</strong> $\dfrac{(2x - 1) + (x + 10)}{x + 3} = \dfrac{3x + 9}{x + 3} = \dfrac{3(x + 3)}{x + 3} = 3$.</p>
+                <p><strong>b)</strong> $\dfrac{(5x + 2) - (3x + 4)}{x - 1} = \dfrac{5x + 2 - 3x - 4}{x - 1} = \dfrac{2x - 2}{x - 1} = 2$.</p></div>
+        </div>
+        <div class="card">
+          <h3>Ví dụ 2. Đổi dấu mẫu để cộng hai phân thức</h3>
+          <div>Tính $\dfrac{x^2}{x - 2} + \dfrac{4}{2 - x}$.</div>
+          <button type="button" class="btn-toggle" onclick="toggleBox('ex-sol-1', this)">👁️ Xem lời giải mẫu</button>
+          <div class="sol-box" id="ex-sol-1"><p>Đổi dấu: $\dfrac{4}{2 - x} = \dfrac{-4}{x - 2}$.</p><p>Suy ra $\dfrac{x^2}{x - 2} + \dfrac{-4}{x - 2} = \dfrac{x^2 - 4}{x - 2} = \dfrac{(x - 2)(x + 2)}{x - 2} = x + 2$.</p></div>
+        </div>
+        <div class="card">
+          <h3>Ví dụ 3. Cộng hai phân thức khác mẫu</h3>
+          <div>Tính $\dfrac{1}{x - 1} + \dfrac{2}{x^2 - 1}$.</div>
+          <button type="button" class="btn-toggle" onclick="toggleBox('ex-sol-2', this)">👁️ Xem lời giải mẫu</button>
+          <div class="sol-box" id="ex-sol-2"><p>$\text{MTC} = (x - 1)(x + 1) = x^2 - 1$.</p>
+                <p>$\dfrac{x + 1}{(x - 1)(x + 1)} + \dfrac{2}{(x - 1)(x + 1)} = \dfrac{x + 3}{x^2 - 1}$.</p></div>
+        </div>
+        <div class="card">
+          <h3>Ví dụ 4. Rút gọn biểu thức có 3 phân thức</h3>
+          <div>Rút gọn $A = \dfrac{1}{x} + \dfrac{1}{x + 2} - \dfrac{2}{x^2 + 2x}$.</div>
+          <button type="button" class="btn-toggle" onclick="toggleBox('ex-sol-3', this)">👁️ Xem lời giải mẫu</button>
+          <div class="sol-box" id="ex-sol-3"><p>$\text{MTC} = x(x + 2)$.</p>
+                <p>$A = \dfrac{x + 2 + x - 2}{x(x + 2)} = \dfrac{2x}{x(x + 2)} = \dfrac{2}{x + 2}$.</p></div>
+        </div>
+  </section>
+
+  <!-- TAB 3: LUYỆN TẬP -->
+  <section class="tab-pane" id="tab-2">
+    
+        <div class="lab-box">
+          <h3>🔬 Kiểm tra nhanh phép cộng/trừ cùng mẫu: $\dfrac{ax + b}{x + 1} \pm \dfrac{cx + d}{x + 1}$</h3>
+          <div class="lab-controls">
+            <label>$a=$<input type="number" id="lab23-a" value="3" style="width:60px;"></label>
+            <label>$b=$<input type="number" id="lab23-b" value="1" style="width:60px;"></label>
+            <select id="lab23-op"><option value="+">+</option><option value="-">−</option></select>
+            <label>$c=$<input type="number" id="lab23-c" value="1" style="width:60px;"></label>
+            <label>$d=$<input type="number" id="lab23-d" value="-1" style="width:60px;"></label>
+            <button type="button" class="lab-btn" onclick="runLab23()">Tính kết quả</button>
+          </div>
+          <div class="lab-out" id="lab23-out">Tử mới = $(3+1)x + (1 + (-1)) = 4x$ → Kết quả: $\dfrac{4x}{x + 1}$.</div>
+        </div>
+        
+    
+        <div class="card">
+          <h3>Bài 1. Cộng, trừ cùng mẫu có rút gọn</h3>
+          <div>Tính: $\dfrac{4x - 3}{x - 2} - \dfrac{2x + 1}{x - 2}$.</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-toggle" onclick="toggleBox('pr-hint-0', this, '💡 Xem gợi ý', '🙈 Ẩn gợi ý')">💡 Xem gợi ý</button>
+            <button type="button" class="btn-toggle" onclick="toggleBox('pr-sol-0', this, '✅ Xem đáp án chi tiết', '🙈 Ẩn đáp án')">✅ Xem đáp án chi tiết</button>
+          </div>
+          <div class="sol-box" id="pr-hint-0" style="border-left-color:#d97706;"><strong>Gợi ý:</strong> Nhớ đặt ngoặc: $(4x - 3) - (2x + 1)$ rồi rút gọn kết quả.</div>
+          <div class="sol-box" id="pr-sol-0"><p>$\dfrac{4x - 3 - 2x - 1}{x - 2} = \dfrac{2x - 4}{x - 2} = \dfrac{2(x - 2)}{x - 2} = 2$.</p></div>
+        </div>
+        <div class="card">
+          <h3>Bài 2. Cộng hai phân thức khác mẫu</h3>
+          <div>Tính $\dfrac{3}{x + 2} + \dfrac{2}{x - 2}$.</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-toggle" onclick="toggleBox('pr-hint-1', this, '💡 Xem gợi ý', '🙈 Ẩn gợi ý')">💡 Xem gợi ý</button>
+            <button type="button" class="btn-toggle" onclick="toggleBox('pr-sol-1', this, '✅ Xem đáp án chi tiết', '🙈 Ẩn đáp án')">✅ Xem đáp án chi tiết</button>
+          </div>
+          <div class="sol-box" id="pr-hint-1" style="border-left-color:#d97706;"><strong>Gợi ý:</strong> $\text{MTC} = (x + 2)(x - 2) = x^2 - 4$.</div>
+          <div class="sol-box" id="pr-sol-1"><p>$\dfrac{3(x - 2) + 2(x + 2)}{(x + 2)(x - 2)} = \dfrac{3x - 6 + 2x + 4}{x^2 - 4} = \dfrac{5x - 2}{x^2 - 4}$.</p></div>
+        </div>
+        <div class="card">
+          <h3>Bài 3. Trừ phân thức khác mẫu có đổi dấu</h3>
+          <div>Tính $\dfrac{x}{x - 3} - \dfrac{9}{x^2 - 3x}$.</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-toggle" onclick="toggleBox('pr-hint-2', this, '💡 Xem gợi ý', '🙈 Ẩn gợi ý')">💡 Xem gợi ý</button>
+            <button type="button" class="btn-toggle" onclick="toggleBox('pr-sol-2', this, '✅ Xem đáp án chi tiết', '🙈 Ẩn đáp án')">✅ Xem đáp án chi tiết</button>
+          </div>
+          <div class="sol-box" id="pr-hint-2" style="border-left-color:#d97706;"><strong>Gợi ý:</strong> Phân tích $x^2 - 3x = x(x - 3)$ rồi quy đồng với $\text{MTC} = x(x - 3)$.</div>
+          <div class="sol-box" id="pr-sol-2"><p>$\dfrac{x^2 - 9}{x(x - 3)} = \dfrac{(x - 3)(x + 3)}{x(x - 3)} = \dfrac{x + 3}{x}$.</p></div>
+        </div>
+        <div class="card">
+          <h3>Bài 4. Bài toán thực tế về tổng thời gian</h3>
+          <div>Một tàu du lịch đi xuôi dòng $30\text{ km}$ với vận tốc $x + 3\text{ (km/h)}$ rồi đi ngược dòng $30\text{ km}$ với vận tốc $x - 3\text{ (km/h)}$ ($x > 3$). Viết phân thức biểu thị tổng thời gian đi và về.</div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button type="button" class="btn-toggle" onclick="toggleBox('pr-hint-3', this, '💡 Xem gợi ý', '🙈 Ẩn gợi ý')">💡 Xem gợi ý</button>
+            <button type="button" class="btn-toggle" onclick="toggleBox('pr-sol-3', this, '✅ Xem đáp án chi tiết', '🙈 Ẩn đáp án')">✅ Xem đáp án chi tiết</button>
+          </div>
+          <div class="sol-box" id="pr-hint-3" style="border-left-color:#d97706;"><strong>Gợi ý:</strong> Tổng thời gian là $\dfrac{30}{x + 3} + \dfrac{30}{x - 3}$.</div>
+          <div class="sol-box" id="pr-sol-3"><p>$\dfrac{30}{x + 3} + \dfrac{30}{x - 3} = \dfrac{30(x - 3) + 30(x + 3)}{(x + 3)(x - 3)} = \dfrac{60x}{x^2 - 9}$ (giờ).</p></div>
+        </div>
+  </section>
+
+  <!-- TAB 4: KIỂM TRA NHANH -->
+  <section class="tab-pane" id="tab-3">
+    <div class="score-banner" id="scoreBanner"></div>
+    
+        <div class="card">
+          <div><strong>Câu 1.</strong> Kết quả của phép cộng $\dfrac{x}{x + 1} + \dfrac{1}{x + 1}$ là</div>
+          <div class="opts-grid">
+            <label class="opt-item" id="qz-lbl-0-0">
+              <input type="radio" name="qz-0" value="0">
+              <span class="opt-letter">A.</span>
+              <span>$1$.</span>
+            </label>
+            <label class="opt-item" id="qz-lbl-0-1">
+              <input type="radio" name="qz-0" value="1">
+              <span class="opt-letter">B.</span>
+              <span>$\dfrac{x}{x + 1}$.</span>
+            </label>
+            <label class="opt-item" id="qz-lbl-0-2">
+              <input type="radio" name="qz-0" value="2">
+              <span class="opt-letter">C.</span>
+              <span>$2$.</span>
+            </label>
+            <label class="opt-item" id="qz-lbl-0-3">
+              <input type="radio" name="qz-0" value="3">
+              <span class="opt-letter">D.</span>
+              <span>$\dfrac{x + 1}{2x + 2}$.</span>
+            </label></div>
+          <div class="feedback" id="qz-fb-0"></div>
+        </div>
+        <div class="card">
+          <div><strong>Câu 2.</strong> Phân thức đối của phân thức $\dfrac{2x - 1}{x + 3}$ là</div>
+          <div class="opts-grid">
+            <label class="opt-item" id="qz-lbl-1-0">
+              <input type="radio" name="qz-1" value="0">
+              <span class="opt-letter">A.</span>
+              <span>$\dfrac{2x - 1}{-x - 3}$.</span>
+            </label>
+            <label class="opt-item" id="qz-lbl-1-1">
+              <input type="radio" name="qz-1" value="1">
+              <span class="opt-letter">B.</span>
+              <span>$\dfrac{1 - 2x}{x + 3}$.</span>
+            </label>
+            <label class="opt-item" id="qz-lbl-1-2">
+              <input type="radio" name="qz-1" value="2">
+              <span class="opt-letter">C.</span>
+              <span>$\dfrac{2x + 1}{x + 3}$.</span>
+            </label>
+            <label class="opt-item" id="qz-lbl-1-3">
+              <input type="radio" name="qz-1" value="3">
+              <span class="opt-letter">D.</span>
+              <span>Cả A và B đều đúng.</span>
+            </label></div>
+          <div class="feedback" id="qz-fb-1"></div>
+        </div>
+        <div class="card">
+          <div><strong>Câu 3.</strong> Kết quả của phép trừ $\dfrac{3x + 2}{x - 1} - \dfrac{2x + 3}{x - 1}$ là</div>
+          <div class="opts-grid">
+            <label class="opt-item" id="qz-lbl-2-0">
+              <input type="radio" name="qz-2" value="0">
+              <span class="opt-letter">A.</span>
+              <span>$1$.</span>
+            </label>
+            <label class="opt-item" id="qz-lbl-2-1">
+              <input type="radio" name="qz-2" value="1">
+              <span class="opt-letter">B.</span>
+              <span>$\dfrac{x + 5}{x - 1}$.</span>
+            </label>
+            <label class="opt-item" id="qz-lbl-2-2">
+              <input type="radio" name="qz-2" value="2">
+              <span class="opt-letter">C.</span>
+              <span>$-1$.</span>
+            </label>
+            <label class="opt-item" id="qz-lbl-2-3">
+              <input type="radio" name="qz-2" value="3">
+              <span class="opt-letter">D.</span>
+              <span>$\dfrac{5x + 5}{x - 1}$.</span>
+            </label></div>
+          <div class="feedback" id="qz-fb-2"></div>
+        </div>
+        <div class="card">
+          <div><strong>Câu 4.</strong> Tổng $\dfrac{x}{x - 5} + \dfrac{5}{5 - x}$ bằng</div>
+          <div class="opts-grid">
+            <label class="opt-item" id="qz-lbl-3-0">
+              <input type="radio" name="qz-3" value="0">
+              <span class="opt-letter">A.</span>
+              <span>$1$.</span>
+            </label>
+            <label class="opt-item" id="qz-lbl-3-1">
+              <input type="radio" name="qz-3" value="1">
+              <span class="opt-letter">B.</span>
+              <span>$-1$.</span>
+            </label>
+            <label class="opt-item" id="qz-lbl-3-2">
+              <input type="radio" name="qz-3" value="2">
+              <span class="opt-letter">C.</span>
+              <span>$\dfrac{x + 5}{x - 5}$.</span>
+            </label>
+            <label class="opt-item" id="qz-lbl-3-3">
+              <input type="radio" name="qz-3" value="3">
+              <span class="opt-letter">D.</span>
+              <span>$0$.</span>
+            </label></div>
+          <div class="feedback" id="qz-fb-3"></div>
+        </div>
+        <div class="card">
+          <div><strong>Câu 5.</strong> Kết quả của phép tính $\dfrac{1}{x} + \dfrac{1}{y}$ là</div>
+          <div class="opts-grid">
+            <label class="opt-item" id="qz-lbl-4-0">
+              <input type="radio" name="qz-4" value="0">
+              <span class="opt-letter">A.</span>
+              <span>$\dfrac{2}{x + y}$.</span>
+            </label>
+            <label class="opt-item" id="qz-lbl-4-1">
+              <input type="radio" name="qz-4" value="1">
+              <span class="opt-letter">B.</span>
+              <span>$\dfrac{x + y}{xy}$.</span>
+            </label>
+            <label class="opt-item" id="qz-lbl-4-2">
+              <input type="radio" name="qz-4" value="2">
+              <span class="opt-letter">C.</span>
+              <span>$\dfrac{1}{xy}$.</span>
+            </label>
+            <label class="opt-item" id="qz-lbl-4-3">
+              <input type="radio" name="qz-4" value="3">
+              <span class="opt-letter">D.</span>
+              <span>$\dfrac{xy}{x + y}$.</span>
+            </label></div>
+          <div class="feedback" id="qz-fb-4"></div>
+        </div>
+        <div class="card">
+          <div><strong>Câu 6.</strong> Kết quả của phép trừ $\dfrac{2}{x} - \dfrac{2}{x + 1}$ là</div>
+          <div class="opts-grid">
+            <label class="opt-item" id="qz-lbl-5-0">
+              <input type="radio" name="qz-5" value="0">
+              <span class="opt-letter">A.</span>
+              <span>$\dfrac{2}{x(x + 1)}$.</span>
+            </label>
+            <label class="opt-item" id="qz-lbl-5-1">
+              <input type="radio" name="qz-5" value="1">
+              <span class="opt-letter">B.</span>
+              <span>$\dfrac{-2}{x(x + 1)}$.</span>
+            </label>
+            <label class="opt-item" id="qz-lbl-5-2">
+              <input type="radio" name="qz-5" value="2">
+              <span class="opt-letter">C.</span>
+              <span>$\dfrac{4x + 2}{x(x + 1)}$.</span>
+            </label>
+            <label class="opt-item" id="qz-lbl-5-3">
+              <input type="radio" name="qz-5" value="3">
+              <span class="opt-letter">D.</span>
+              <span>$0$.</span>
+            </label></div>
+          <div class="feedback" id="qz-fb-5"></div>
+        </div>
+        <div class="card">
+          <div><strong>Câu 7.</strong> Giá trị của biểu thức $\dfrac{x^2}{x - 1} - \dfrac{1}{x - 1}$ tại $x = 9$ là</div>
+          <div class="opts-grid">
+            <label class="opt-item" id="qz-lbl-6-0">
+              <input type="radio" name="qz-6" value="0">
+              <span class="opt-letter">A.</span>
+              <span>$8$.</span>
+            </label>
+            <label class="opt-item" id="qz-lbl-6-1">
+              <input type="radio" name="qz-6" value="1">
+              <span class="opt-letter">B.</span>
+              <span>$10$.</span>
+            </label>
+            <label class="opt-item" id="qz-lbl-6-2">
+              <input type="radio" name="qz-6" value="2">
+              <span class="opt-letter">C.</span>
+              <span>$9$.</span>
+            </label>
+            <label class="opt-item" id="qz-lbl-6-3">
+              <input type="radio" name="qz-6" value="3">
+              <span class="opt-letter">D.</span>
+              <span>$11$.</span>
+            </label></div>
+          <div class="feedback" id="qz-fb-6"></div>
+        </div>
+        <div class="card">
+          <div><strong>Câu 8.</strong> Tổng $\dfrac{1}{x - 1} + \dfrac{1}{x + 1}$ bằng</div>
+          <div class="opts-grid">
+            <label class="opt-item" id="qz-lbl-7-0">
+              <input type="radio" name="qz-7" value="0">
+              <span class="opt-letter">A.</span>
+              <span>$\dfrac{2}{x^2 - 1}$.</span>
+            </label>
+            <label class="opt-item" id="qz-lbl-7-1">
+              <input type="radio" name="qz-7" value="1">
+              <span class="opt-letter">B.</span>
+              <span>$\dfrac{2x}{x^2 - 1}$.</span>
+            </label>
+            <label class="opt-item" id="qz-lbl-7-2">
+              <input type="radio" name="qz-7" value="2">
+              <span class="opt-letter">C.</span>
+              <span>$\dfrac{x}{x^2 - 1}$.</span>
+            </label>
+            <label class="opt-item" id="qz-lbl-7-3">
+              <input type="radio" name="qz-7" value="3">
+              <span class="opt-letter">D.</span>
+              <span>$\dfrac{2}{2x}$.</span>
+            </label></div>
+          <div class="feedback" id="qz-fb-7"></div>
+        </div>
+        <div class="card">
+          <div><strong>Câu 9.</strong> Tìm phân thức $M$ sao cho $M + \dfrac{2}{x - 1} = \dfrac{x + 1}{x - 1}$.</div>
+          <div class="opts-grid">
+            <label class="opt-item" id="qz-lbl-8-0">
+              <input type="radio" name="qz-8" value="0">
+              <span class="opt-letter">A.</span>
+              <span>$1$.</span>
+            </label>
+            <label class="opt-item" id="qz-lbl-8-1">
+              <input type="radio" name="qz-8" value="1">
+              <span class="opt-letter">B.</span>
+              <span>$\dfrac{x + 3}{x - 1}$.</span>
+            </label>
+            <label class="opt-item" id="qz-lbl-8-2">
+              <input type="radio" name="qz-8" value="2">
+              <span class="opt-letter">C.</span>
+              <span>$-1$.</span>
+            </label>
+            <label class="opt-item" id="qz-lbl-8-3">
+              <input type="radio" name="qz-8" value="3">
+              <span class="opt-letter">D.</span>
+              <span>$x - 1$.</span>
+            </label></div>
+          <div class="feedback" id="qz-fb-8"></div>
+        </div>
+        <div class="card">
+          <div><strong>Câu 10.</strong> Kết quả rút gọn của $\dfrac{1}{x(x + 1)} + \dfrac{1}{(x + 1)(x + 2)}$ là</div>
+          <div class="opts-grid">
+            <label class="opt-item" id="qz-lbl-9-0">
+              <input type="radio" name="qz-9" value="0">
+              <span class="opt-letter">A.</span>
+              <span>$\dfrac{2}{x(x + 2)}$.</span>
+            </label>
+            <label class="opt-item" id="qz-lbl-9-1">
+              <input type="radio" name="qz-9" value="1">
+              <span class="opt-letter">B.</span>
+              <span>$\dfrac{1}{x(x + 2)}$.</span>
+            </label>
+            <label class="opt-item" id="qz-lbl-9-2">
+              <input type="radio" name="qz-9" value="2">
+              <span class="opt-letter">C.</span>
+              <span>$\dfrac{2x + 2}{x(x + 2)}$.</span>
+            </label>
+            <label class="opt-item" id="qz-lbl-9-3">
+              <input type="radio" name="qz-9" value="3">
+              <span class="opt-letter">D.</span>
+              <span>$\dfrac{2}{x + 2}$.</span>
+            </label></div>
+          <div class="feedback" id="qz-fb-9"></div>
+        </div>
+    <div class="quiz-bar">
+      <button type="button" class="btn-grade" onclick="gradeQuiz()">✅ Nộp bài &amp; Chấm điểm</button>
+      <button type="button" class="btn-reset" onclick="resetQuiz()">🔄 Làm lại</button>
+    </div>
+  </section>
+
+  <div class="bottom-nav">
+    <a class="nav-btn" href="bai-22.html">← Bài 22. Tính chất cơ bản của phân thức</a>
+    <a class="nav-btn" href="../index.html">🏠 Về trang chủ Toán 8</a>
+    <a class="nav-btn" href="bai-24.html">Bài 24. Phép nhân và phép chia phân thức →</a>
+  </div>
+</main>
+
+<footer class="footer">
+  <div><strong>Trang Học Tập Toán 8 — SGK Kết nối tri thức với cuộc sống</strong></div>
+  <div>Biên soạn &amp; hướng dẫn: <strong>GV: Phạm Duy Tùng</strong> • Năm học 2026 – 2027</div>
+</footer>
+
+<script>
+const QUIZ_KEY = [{"ans": 0, "exp": "$\\dfrac{x + 1}{x + 1} = 1$."}, {"ans": 3, "exp": "$-\\dfrac{2x - 1}{x + 3} = \\dfrac{1 - 2x}{x + 3} = \\dfrac{2x - 1}{-x - 3}$."}, {"ans": 0, "exp": "$\\dfrac{(3x + 2) - (2x + 3)}{x - 1} = \\dfrac{x - 1}{x - 1} = 1$."}, {"ans": 0, "exp": "$\\dfrac{x}{x - 5} - \\dfrac{5}{x - 5} = \\dfrac{x - 5}{x - 5} = 1$."}, {"ans": 1, "exp": "Quy đồng $\\text{MTC} = xy$: $\\dfrac{y + x}{xy} = \\dfrac{x + y}{xy}$."}, {"ans": 0, "exp": "$\\dfrac{2(x + 1) - 2x}{x(x + 1)} = \\dfrac{2}{x(x + 1)}$."}, {"ans": 1, "exp": "Rút gọn được $\\dfrac{x^2 - 1}{x - 1} = x + 1$. Tại $x = 9$ được $10$."}, {"ans": 1, "exp": "$\\dfrac{(x + 1) + (x - 1)}{x^2 - 1} = \\dfrac{2x}{x^2 - 1}$."}, {"ans": 0, "exp": "$M = \\dfrac{x + 1 - 2}{x - 1} = \\dfrac{x - 1}{x - 1} = 1$."}, {"ans": 0, "exp": "$\\dfrac{(x + 2) + x}{x(x + 1)(x + 2)} = \\dfrac{2(x + 1)}{x(x + 1)(x + 2)} = \\dfrac{2}{x(x + 2)}$."}];
+const LETTERS = ['A', 'B', 'C', 'D'];
+
+function switchTab(idx, btn) {
+  document.querySelectorAll('.tab-pane').forEach((p, i) => p.classList.toggle('active', i === idx));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  if (window.MathJax && MathJax.typesetPromise) {
+    MathJax.typesetPromise();
+  }
+}
+
+function toggleBox(id, btn, showLabel, hideLabel) {
+  const box = document.getElementById(id);
+  const sLbl = showLabel || '👁️ Xem lời giải mẫu';
+  const hLbl = hideLabel || '🙈 Ẩn lời giải';
+  if (box.style.display === 'block') {
+    box.style.display = 'none';
+    btn.textContent = sLbl;
+  } else {
+    box.style.display = 'block';
+    btn.textContent = hLbl;
+    if (window.MathJax && MathJax.typesetPromise) {
+      MathJax.typesetPromise([box]);
+    }
+  }
+}
+
+function gradeQuiz() {
+  let correct = 0;
+  QUIZ_KEY.forEach((item, idx) => {
+    const checked = document.querySelector('input[name="qz-' + idx + '"]:checked');
+    for (let o = 0; o < 4; o++) {
+      document.getElementById('qz-lbl-' + idx + '-' + o).classList.remove('is-correct', 'is-wrong');
+    }
+    document.getElementById('qz-lbl-' + idx + '-' + item.ans).classList.add('is-correct');
+    const fb = document.getElementById('qz-fb-' + idx);
+    if (checked && Number(checked.value) === item.ans) {
+      correct++;
+      fb.innerHTML = '<div class="fb-ok"><strong>Chính xác!</strong> ' + item.exp + '</div>';
+    } else {
+      if (checked) {
+        document.getElementById('qz-lbl-' + idx + '-' + checked.value).classList.add('is-wrong');
+      }
+      fb.innerHTML = '<div class="fb-err"><strong>Chưa đúng.</strong> Đáp án đúng: <strong>' + LETTERS[item.ans] + '</strong>. ' + item.exp + '</div>';
+    }
+  });
+  const score = (correct / QUIZ_KEY.length * 10).toFixed(1).replace('.', ',');
+  const banner = document.getElementById('scoreBanner');
+  banner.style.display = 'block';
+  banner.textContent = 'Kết quả: Đúng ' + correct + '/' + QUIZ_KEY.length + ' câu — Điểm: ' + score + ' / 10 điểm';
+  if (window.MathJax && MathJax.typesetPromise) {
+    MathJax.typesetPromise();
+  }
+  banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function resetQuiz() {
+  document.querySelectorAll('input[type="radio"]').forEach(r => r.checked = false);
+  document.querySelectorAll('.opt-item').forEach(e => e.classList.remove('is-correct', 'is-wrong'));
+  document.querySelectorAll('.feedback').forEach(e => e.innerHTML = '');
+  document.getElementById('scoreBanner').style.display = 'none';
+}
+
+
+function runLab23() {
+  const a = parseInt(document.getElementById('lab23-a').value, 10) || 0;
+  const b = parseInt(document.getElementById('lab23-b').value, 10) || 0;
+  const c = parseInt(document.getElementById('lab23-c').value, 10) || 0;
+  const d = parseInt(document.getElementById('lab23-d').value, 10) || 0;
+  const op = document.getElementById('lab23-op').value;
+  const na = op === '+' ? a + c : a - c;
+  const nb = op === '+' ? b + d : b - d;
+  const numStr = (na === 0 ? '' : na + 'x') + (nb === 0 ? (na === 0 ? '0' : '') : (nb > 0 && na !== 0 ? ' + ' + nb : (nb < 0 ? ' - ' + Math.abs(nb) : String(nb))));
+  let extra = '';
+  if (na === nb && na !== 0) { extra = ' = <strong>' + na + '</strong> (rút gọn được nhân tử chung x + 1!)'; }
+  document.getElementById('lab23-out').innerHTML =
+    'Tử thức mới: <strong>' + numStr + '</strong> → Kết quả: <strong>(' + numStr + ') / (x + 1)</strong>' + extra;
+}
+
+</script>
+</body>
+</html>
